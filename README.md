@@ -1,6 +1,6 @@
 # rustfs
 
-A small Go demo that talks to a local [RustFS](https://rustfs.com) S3-compatible server with the AWS SDK v2. It creates a bucket, uploads an object, lists the bucket, and downloads the object back.
+A small Go demo that talks to a local S3-compatible server with the AWS SDK v2. It creates a bucket, uploads an object, lists the bucket, and downloads the object back. It works against both [RustFS](https://rustfs.com) and [MinIO](https://min.io/).
 
 ## Prerequisites
 
@@ -21,21 +21,34 @@ A small Go demo that talks to a local [RustFS](https://rustfs.com) S3-compatible
    S3_SECRET_KEY=...
    ```
 
-2. Start RustFS:
+   Both services use the same keys.
+
+2. Start RustFS, MinIO, or both:
 
    ```sh
-   make up
+   make up          # both
+   make up-rustfs   # RustFS only
+   make up-minio    # MinIO only
    ```
 
-   The S3 API listens on `localhost:9000` and the console on `localhost:9001`.
+   | Service | S3 API                  | Console                 |
+   | ------- | ----------------------- | ----------------------- |
+   | RustFS  | `http://localhost:9000` | `http://localhost:9001` |
+   | MinIO   | `http://localhost:9100` | `http://localhost:9101` |
 
-3. Run the demo:
+   They listen on different ports so both can run at the same time.
+
+   > MinIO uses the community-maintained `pgsty/minio` image because `minio/minio` was removed from Docker Hub.
+
+3. Run the demo against either server:
 
    ```sh
-   make run
+   make run          # RustFS (default)
+   make run-rustfs
+   make run-minio
    ```
 
-4. Stop and remove the data volume when done:
+4. Stop both services and remove their data volumes when done:
 
    ```sh
    make down
